@@ -548,6 +548,10 @@
   }
 }
 
+.leaderCross {
+  position: absolute;
+  inset: 0;
+}
 .leaderCross::before,
 .leaderCross::after {
   content: "";
@@ -567,12 +571,16 @@
   width: 1px;
 }
 
-.leaderNum::after {
-  content: "3";
+.leaderNum {
+  /* the digit's own box: same font as the glyph, so the line box is exactly
+     the glyph's and grid centring puts it in the middle of the circle */
   position: relative;
   font-family: var(--display);
   font-size: 96px;
   line-height: 1;
+}
+.leaderNum::after {
+  content: "3";
   animation: count 1.5s steps(1) infinite;
 }
 
