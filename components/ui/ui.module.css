@@ -346,6 +346,10 @@
   list-style: none;
   padding: 0;
   margin: 12px 0;
+  /* Wider than the caption so all five buttons fit one row on desktop; the
+     caption centres it, and narrower screens still wrap. */
+  width: max-content;
+  max-width: calc(100vw - 64px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
