@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Praveen Weerabahu — Film Set</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050505}
+a{color:#FFC93C}a:hover{color:#fff}
+@keyframes clapA{0%{opacity:1}40%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes clapB{0%{opacity:1}40%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes stickA{0%{transform:rotate(-28deg)}30%{transform:rotate(0)}}
+@keyframes stickB{0%{transform:rotate(-28deg)}30%{transform:rotate(0)}}
+@keyframes rec{50%{opacity:.2}}
+@keyframes flicker{0%,100%{opacity:.9}50%{opacity:.75}}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@keyframes scan{to{transform:translateY(100%)}}
+</style>
+</helmet>
+<div onWheel="{{wheel}}" style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #050505; color: #EDE6D6; font-family: Inter, system-ui, sans-serif">
+
+<div style="{{trackStyle}}">
+<sc-for list="{{sets}}" as="st" hint-placeholder-count="6">
+<div style="position: relative; width: calc(100% / 6); height: 100%; flex: none">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: -40px; margin-left: -380px; width: 760px; height: 820px; background: radial-gradient(ellipse at top, #FFE7B33A, transparent 65%); animation: flicker 4s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: #0E0D0B; border-top: 1px solid #2A2620"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 120px; height: 6px; background: repeating-linear-gradient(90deg, #4A443A 0 40px, transparent 40px 56px)"></div>
+<div style="position: absolute; left: 50%; bottom: 190px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 28px; width: min(1000px, 90%)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .2em; color: #FFC93C">{{st.kicker}}</div>
+
+<sc-if value="{{st.isSlate}}" hint-placeholder-val="{{false}}">
+<div style="width: 560px; background: #111; border: 3px solid #EDE6D6; border-radius: 6px">
+<div style="height: 44px; background: repeating-linear-gradient(-45deg, #EDE6D6 0 26px, #111 26px 52px); border-bottom: 3px solid #EDE6D6"></div>
+<div style="padding: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="grid-column: span 3; font-family: Anton, sans-serif; font-size: 60px; line-height: 1; letter-spacing: .02em">PRAVEEN WEERABAHU</div>
+<div>ROLE<br><b style="color: #FFC93C">Full-stack dev</b></div><div>SCENE<br><b style="color: #FFC93C">Portfolio</b></div><div>TAKE<br><b style="color: #FFC93C">01</b></div>
+<div style="grid-column: span 3; color: #9A9384">React · Next.js · Three.js · Unity · Sri Lanka</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{st.isWall}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 640px; padding: 14px; background: #1A1916; border-radius: 8px">
+<div style="grid-column: span 2; grid-row: span 2; aspect-ratio: 16/10; background: #EDE6D6; color: #111; border-radius: 4px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; position: relative; overflow: hidden"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(#0000 90%, #0002); animation: scan 3s linear infinite"></div><b style="font-family: Anton, sans-serif; font-size: 34px">SCENEWRIGHT LABS</b><span style="font-size: 13px">Tools for telling stories in Unity</span></div>
+<div style="background: #2B3FF5; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: Anton, sans-serif; font-size: 20px">CINESHOT</div>
+<div style="background: #FFC93C; color: #111; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: Anton, sans-serif; font-size: 20px">CANVASUI</div>
+</div>
+</sc-if>
+
+<sc-if value="{{st.isDesk}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: center">
+<div style="width: 420px; background: #EDE6D6; color: #111; border-radius: 8px; padding: 22px; transform: rotate(-3deg)">
+<div style="font-family: Anton, sans-serif; font-size: 24px; margin-bottom: 12px">X CARD · 49 DAYS</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{xs}}" as="x" hint-placeholder-count="49"><span style="{{x}}">✕</span></sc-for>
+</div>
+</div>
+<div style="width: 640px; height: 26px; background: #5A3E2B; border-radius: 4px; margin-top: 18px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{st.isIsland}}" hint-placeholder-val="{{false}}">
+<div style="position: relative; width: 520px; height: 230px">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: #5A3E2B; border-radius: 6px"></div>
+<div style="position: absolute; left: 60px; right: 60px; bottom: 56px; height: 70px; border-radius: 50% 50% 0 0; background: #1E4FBF"></div>
+<div style="position: absolute; left: 140px; right: 140px; bottom: 90px; height: 90px; border-radius: 50% 50% 30% 30%; background: #3FBF6B"></div>
+<div style="position: absolute; left: 300px; bottom: 170px; width: 20px; height: 56px; background: repeating-linear-gradient(#fff 0 12px, #FF7A45 12px 24px)"></div>
+<div style="position: absolute; left: 190px; bottom: 160px; width: 44px; height: 44px; border-radius: 50%; background: #24814A; animation: sway 3s ease-in-out infinite"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{st.isRig}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: flex-end; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center"><div style="width: 200px; height: 110px; background: #222; border: 3px solid #EDE6D6; border-radius: 10px; position: relative"><div style="position: absolute; right: -60px; top: 25px; width: 60px; height: 60px; border-radius: 50%; background: #111; border: 6px solid #EDE6D6"></div><span style="position: absolute; left: 12px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: #FF3B30; animation: rec 1s steps(1) infinite"></span></div><div style="width: 6px; height: 140px; background: #EDE6D6"></div></div>
+<div style="width: 320px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: #C9C2B2"><b style="font-family: Anton, sans-serif; font-size: 28px; color: #EDE6D6">CINESHOT · CANVASUI</b>Unity tools I build for video creators: cinematic camera setups, and UI animation with presets, custom curves and staggered motion.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{st.isWrap}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<div style="font-family: Anton, sans-serif; font-size: 120px; line-height: .9">THAT'S A WRAP.</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<a href="mailto:praveen.weerabahu@gmail.com" style="background: #FFC93C; color: #111; padding: 16px 24px; border-radius: 4px; font-weight: 500">praveen.weerabahu@gmail.com</a>
+<a href="tel:+94710906602" style="border: 1px solid #EDE6D6; color: #EDE6D6; padding: 16px 24px; border-radius: 4px">+94 71 090 6602</a>
+<a href="https://www.linkedin.com/in/praveen-weerabahu/" style="border: 1px solid #EDE6D6; color: #EDE6D6; padding: 16px 24px; border-radius: 4px">LinkedIn ↗</a>
+<a href="https://github.com/Shadeslayer234/" style="border: 1px solid #EDE6D6; color: #EDE6D6; padding: 16px 24px; border-radius: 4px">GitHub ↗</a>
+</div>
+</div>
+</sc-if>
+
+<div style="text-align: center; max-width: 620px"><div style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1">{{st.title}}</div><p style="margin: 10px 0 0; color: #B5AE9E; font-size: 16px; line-height: 1.6">{{st.desc}}</p>
+<sc-if value="{{st.link}}" hint-placeholder-val="{{false}}"><a href="{{st.link}}" style="display: inline-block; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px">{{st.linkText}} ↗</a></sc-if></div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div aria-hidden="true" style="position: absolute; inset: 28px; pointer-events: none">
+<span style="position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-left: 2px solid #EDE6D6; border-top: 2px solid #EDE6D6"></span>
+<span style="position: absolute; right: 0; top: 0; width: 40px; height: 40px; border-right: 2px solid #EDE6D6; border-top: 2px solid #EDE6D6"></span>
+<span style="position: absolute; left: 0; bottom: 0; width: 40px; height: 40px; border-left: 2px solid #EDE6D6; border-bottom: 2px solid #EDE6D6"></span>
+<span style="position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; border-right: 2px solid #EDE6D6; border-bottom: 2px solid #EDE6D6"></span>
+</div>
+<div style="position: absolute; z-index: 4; left: 64px; right: 64px; top: 52px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF3B30; animation: rec 1s steps(1) infinite"></span>REC · {{timecode}}</span>
+<span>SCENE {{sceneNo}} / 06</span>
+<a href="#simple" style="border: 1px solid #EDE6D688; padding: 8px 14px; border-radius: 4px; color: #EDE6D6">Skip to simple view</a>
+</div>
+
+<div style="position: absolute; z-index: 4; left: 64px; right: 64px; bottom: 52px; display: flex; align-items: center; gap: 16px">
+<button onClick="{{prev}}" aria-label="Dolly back" style="width: 44px; height: 44px; border: 1px solid #EDE6D6; background: transparent; color: #EDE6D6; cursor: pointer; font-size: 18px">←</button>
+<div style="flex: 1; display: flex; gap: 6px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><button onClick="{{d.go}}" aria-label="{{d.label}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+<button onClick="{{next}}" aria-label="Dolly forward" style="width: 44px; height: 44px; border: 1px solid #EDE6D6; background: #FFC93C; color: #111; cursor: pointer; font-size: 18px">→</button>
+</div>
+
+<div style="{{slateStyle}}">
+<div style="width: 300px; transform-origin: left bottom; {{stickStyle}}; height: 36px; background: repeating-linear-gradient(-45deg, #EDE6D6 0 20px, #111 20px 40px); border: 2px solid #EDE6D6"></div>
+<div style="width: 300px; background: #111; border: 2px solid #EDE6D6; padding: 18px; box-sizing: border-box; font-family: Anton, sans-serif; font-size: 30px; color: #EDE6D6">SCENE {{sceneNo}} · TAKE 1</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 0, n: 0 }; this.last = 0; }
+  go(i) { i = Math.max(0, Math.min(5, i)); if (i !== this.state.s) this.setState({ s: i, n: this.state.n + 1 }); }
+  renderVals() {
+    const { s, n } = this.state;
+    const D = [
+      { kicker: 'SCENE 01 · OPENING', isSlate: true, title: 'A portfolio, shot on location', desc: 'Scroll or press → to dolly through the set. Each stage is a project.' },
+      { kicker: 'SCENE 02 · MONITOR WALL', isWall: true, title: 'Scenewright Labs', desc: 'Studio site for my Unity tools brand. I designed and built it in HTML, CSS and JavaScript.', link: 'https://scenewrightlabs.com/', linkText: 'scenewrightlabs.com' },
+      { kicker: 'SCENE 03 · THE DESK', isDesk: true, title: 'X-Planner', desc: 'A Windows habit app built in Rust and Slint: 49-day X cards, evening planning and a check before shutdown.', link: 'https://github.com/Shadeslayer234/X-Planner', linkText: 'View on GitHub' },
+      { kicker: 'SCENE 04 · THE MINIATURE', isIsland: true, title: 'Ignitive Labs Island', desc: 'In progress: an explorable 3D island site, modelled in Blender and built with React Three Fiber.', link: 'https://ignitivelabs.net/', linkText: 'ignitivelabs.net' },
+      { kicker: 'SCENE 05 · CAMERA RIG', isRig: true, title: 'Tools for storytellers', desc: 'Published under Scenewright Labs on the Unity Asset Store.' },
+      { kicker: 'SCENE 06 · WRAP', isWrap: true, title: '', desc: 'Available for freelance projects worldwide.' }
+    ];
+    const sets = D.map((d) => ({ isSlate: false, isWall: false, isDesk: false, isIsland: false, isRig: false, isWrap: false, link: false, linkText: '', ...d }));
+    const ab = n % 2 ? 'A' : 'B';
+    const names = ['Open', 'Wall', 'Desk', 'Island', 'Rig', 'Wrap'];
+    const dots = names.map((label, i) => ({ label, go: () => this.go(i), style: 'flex: 1; height: 44px; cursor: pointer; font: 500 12px "JetBrains Mono", monospace; border: 1px solid #EDE6D655; ' + (i === s ? 'background: #EDE6D6; color: #111;' : 'background: transparent; color: #9A9384;') }));
+    const xs = Array.from({ length: 49 }, (_, i) => 'display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid #111; font-size: 12px; font-weight: 700; color: ' + (i < 31 ? '#FF3B30' : 'transparent'));
+    return {
+      sets, dots, xs, sceneNo: '0' + (s + 1), timecode: '00:0' + s + ':' + String(12 + s * 7).padStart(2, '0') + ':08',
+      trackStyle: 'display: flex; width: 600%; height: 100%; transition: transform 1.6s cubic-bezier(.65,0,.25,1); transform: translateX(' + (-s * 100 / 6) + '%)',
+      slateStyle: 'position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; ' + (n ? 'animation: clap' + ab + ' 1.1s ease both' : 'opacity: 0'),
+      stickStyle: n ? 'animation: stick' + ab + ' .6s ease both' : '',
+      prev: () => this.go(s - 1), next: () => this.go(s + 1),
+      wheel: (e) => { const t = Date.now(); const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (t - this.last < 1400 || Math.abs(d) < 20) return; this.last = t; this.go(s + (d > 0 ? 1 : -1)); }
+    };
+  }
+}
+</script>
+</body>
+</html>

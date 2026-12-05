@@ -1,0 +1,145 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+  line-height: 1.6;
+}
+
+.back {
+  font-family: var(--mono);
+  font-size: 13px;
+  margin: 0 0 48px;
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.header {
+  margin-bottom: 64px;
+}
+
+.name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(44px, 9vw, 72px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.meta span:first-child {
+  color: var(--fg);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  padding: 28px 0;
+  border-top: 1px solid #2a2620;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+
+.sub {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg);
+  margin: 0 0 8px;
+}
+
+.desc {
+  color: var(--soft);
+  margin: 0 0 8px;
+}
+
+.tags {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.link {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.contact {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid #2a2620;
+}
+
+.wrap {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(48px, 12vw, 96px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.contacts {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button,
+.primary {
+  display: inline-block;
+  padding: 14px 20px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.button {
+  border: 1px solid var(--fg);
+  color: var(--fg);
+}
+
+.primary {
+  background: var(--accent);
+  color: #111;
+  font-weight: 500;
+}
+
+.button:hover {
+  background: var(--fg);
+  color: #111;
+}
+
+.primary:hover {
+  background: #fff;
+  color: #111;
+}
