@@ -5,7 +5,7 @@ import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 import { isProject, scenes, type SetKind } from "@/lib/content";
 import { getState, setState, useUI } from "@/lib/store";
-import { setX } from "@/lib/track";
+import { SPACING, setX } from "@/lib/track";
 import { goToScene } from "@/lib/navigation";
 import { MonitorWall } from "./sets/MonitorWall";
 import { Desk } from "./sets/Desk";
@@ -47,7 +47,16 @@ function LitSet({ index, kind }: { index: number; kind: SetKind }) {
   }, [index]);
 
   const base = 110;
+  const frames = useRef(0);
   useFrame((s, dt) => {
+    if (spot.current && !low) {
+      // Only redraw shadows for sets the camera is near. A far set's shadow map
+      // keeps its last frame, so six lights cost one or two shadow passes, not six.
+      // Every map is drawn on the first frames so none starts out empty.
+      const near = Math.abs(s.camera.position.x - setX(index)) < SPACING - 0.5;
+      spot.current.shadow.autoUpdate = near || frames.current < 3;
+      frames.current++;
+    }
     if (spot.current && !low && !getState().reducedMotion) {
       // practical-light flicker, phase-shifted per set
       const t = s.clock.elapsedTime + index * 1.7;
