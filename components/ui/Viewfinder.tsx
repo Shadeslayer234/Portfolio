@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { SCENE_COUNT, scenes } from "@/lib/content";
+import { SCENE_COUNT, cv, scenes } from "@/lib/content";
 import { setState, timecodeSeconds, useUI } from "@/lib/store";
 import { goToScene } from "@/lib/navigation";
 import { setSoundEnabled } from "@/lib/sound";
@@ -52,6 +52,9 @@ export function Viewfinder() {
         <div className={styles.topRight}>
           <a href="/simple" className={styles.skip}>
             Skip to simple view
+          </a>
+          <a href={cv.href} download={cv.filename} className={styles.ghostBtn}>
+            CV ↓
           </a>
           <button
             type="button"

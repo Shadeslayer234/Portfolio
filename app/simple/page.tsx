@@ -61,6 +61,7 @@ export default function SimplePage() {
               <a
                 href={c.href}
                 className={c.primary ? styles.primary : styles.button}
+                download={c.download}
                 {...(c.external ? { rel: "noopener" } : {})}
               >
                 {c.text}

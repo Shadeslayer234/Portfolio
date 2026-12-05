@@ -46,6 +46,7 @@ export function Caption() {
                 <a
                   href={c.href}
                   className={c.primary ? styles.primaryBtn : styles.outlineBtn}
+                  download={c.download}
                   {...(c.external ? { target: "_blank", rel: "noopener" } : {})}
                 >
                   {c.text}

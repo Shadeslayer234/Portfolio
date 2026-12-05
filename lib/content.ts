@@ -20,11 +20,15 @@ export const person = {
   availability: "Available for freelance projects worldwide.",
 };
 
-export const contacts = [
+/** The CV in public/, and the file name it downloads as. */
+export const cv = { href: "/Praveen-Weerabahu-CV.pdf", filename: "Praveen Weerabahu — CV.pdf" };
+
+export const contacts: { href: string; text: string; primary?: boolean; external?: boolean; download?: string }[] = [
   { href: "mailto:praveen.weerabahu@gmail.com", text: "praveen.weerabahu@gmail.com", primary: true },
   { href: "tel:+94710906602", text: "+94 71 090 6602" },
   { href: "https://www.linkedin.com/in/praveen-weerabahu/", text: "LinkedIn ↗", external: true },
   { href: "https://github.com/Shadeslayer234/", text: "GitHub ↗", external: true },
+  { href: cv.href, text: "Download CV ↓", download: cv.filename },
 ];
 
 export const scenes: Scene[] = [
